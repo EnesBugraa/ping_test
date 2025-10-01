@@ -1,0 +1,15 @@
+[Unit]
+Description=Ping monitor (append "TIMESTAMP - OK|NOK" to log)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+Environment=SITE=google.com
+Environment=LOGFILE=/var/log/ping_monitor.log
+ExecStart=/usr/local/bin/ping_monitor.sh
+User=root
+Group=root
+
+[Install]
+WantedBy=multi-user.target

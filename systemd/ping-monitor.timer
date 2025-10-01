@@ -1,0 +1,11 @@
+[Unit]
+Description=Run ping-monitor every 10 minutes
+
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=10min
+Persistent=true
+Unit=ping-monitor.service
+
+[Install]
+WantedBy=timers.target
